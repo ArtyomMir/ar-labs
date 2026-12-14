@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1226">
+<title>Орбита · Лабораторные по AR</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.min.js","three/addons/renderers/CSS3DRenderer.js":"./vendor/CSS3DRenderer.js"}}
+</script>
+<body>
+<main>
+  <header><a href="./"><i></i> Орбита</a> <span>ЮФУ &nbsp; / &nbsp; AR</span></header>
+  <div class="layout">
+    <div class="sky" aria-hidden="true">
+      <div class="orbit"></div><div class="planet"></div><div class="rings"></div>
+    </div>
+    <section>
+      <small id="number">Лабораторные работы</small>
+      <h1>Дополненная<br>реальность</h1>
+      <nav>
+        <a href="?lab=3"><b>03</b>Объекты на плоскости</a>
+        <a href="?lab=4"><b>04</b>Галерея 3D</a>
+        <a href="?lab=5"><b>05</b>Геометки</a>
+        <a href="?lab=6"><b>06</b>Поиск с подсказками</a>
+      </nav>
+      <div id="intro" hidden>
+        <p id="description"></p>
+        <a id="marker" href="img/marker.png" target="_blank" hidden>
+          <img src="img/marker.png" alt="">Открыть картинку-метку ↗
+        </a>
+        <button id="start">Запустить AR</button>
+        <p id="note" role="status"></p>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="camera"></div>
+<div id="overlay" hidden>
+  <button id="exit" aria-label="Завершить сеанс">×</button>
+  <div id="status" role="status"></div>
+  <div id="frame" hidden></div>
+  <div id="arrow" hidden>↑</div>
+  <div id="aim" hidden></div>
+  <div id="panel">
+    <div id="gps" hidden>
+      <div id="near"></div>
+      <button id="mark" disabled>Поставить метку здесь</button>
+    </div>
+    <button id="place" hidden disabled>Разместить</button>
+    <div id="controls" hidden>
+      <button id="color">Сменить цвет</button>
+      <button id="size">Увеличить</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

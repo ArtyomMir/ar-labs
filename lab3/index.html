@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f20">
+  <title>Сатурн в AR · Лабораторная №3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><strong><i></i>Орбита</strong><span>ЮФУ &nbsp; / &nbsp; AR 03</span></header>
+    <article>
+      <figure aria-label="Модель Сатурна с кольцами">
+        <div class="orbit"></div>
+        <canvas id="preview"></canvas>
+      </figure>
+      <section>
+        <small>Лабораторная №3 · Плоскости</small>
+        <h1>Сатурн в AR</h1>
+        <p>Поставьте планету на стол или пол и рассмотрите её с разных сторон.</p>
+        <ol>
+          <li>Медленно наведите камеру на поверхность. Когда появится кольцо, нажмите «Разместить».</li>
+          <li>Чтобы убрать планету, наведите на неё центр экрана и нажмите «Удалить».</li>
+        </ol>
+        <button id="start" disabled>Запустить AR</button>
+        <p id="note" role="status">Для запуска нужен Chrome на Android с ARCore.</p>
+      </section>
+    </article>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="status" role="status">Ищу плоскость…</div>
+    <button id="exit" aria-label="Выйти из AR">×</button>
+    <div id="aim"></div>
+    <button id="action" disabled>Разместить</button>
+  </div>
+  <script type="module" src="surface.js"></script>
+</body>
+</html>

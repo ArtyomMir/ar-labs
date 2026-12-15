@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f20">
+  <title>Геометки в AR · Лабораторная №5</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><strong><i></i>Орбита</strong><span>ЮФУ &nbsp; / &nbsp; AR 05</span></header>
+    <article>
+      <figure aria-label="Сатурн с кольцами">
+        <div class="orbit"></div>
+        <canvas id="preview"></canvas>
+      </figure>
+      <section>
+        <small>Лабораторная №5 · Геолокация</small>
+        <h1>Геометки в AR</h1>
+        <div id="intro">
+          <p>Привяжите Сатурн к месту. В радиусе 50 м от метки планету можно поставить на стол или пол.</p>
+          <button id="locate">Определить местоположение</button>
+        </div>
+        <div id="panel" hidden>
+          <h2>Ближайшие метки <span>до 500 м</span></h2>
+          <ul id="list"></ul>
+          <button id="mark">Поставить метку здесь</button>
+          <button id="start">Запустить AR</button>
+          <p id="error" role="alert"></p>
+        </div>
+        <p id="note" role="status">Метки хранятся в этом браузере. Для AR нужен Chrome на Android с ARCore.</p>
+      </section>
+    </article>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="status" role="status"></div>
+    <button id="exit" aria-label="Выйти из AR">×</button>
+    <button id="place" aria-label="Разместить Сатурн на кольце" hidden></button>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

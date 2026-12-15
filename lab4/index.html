@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090f20">
+  <title>Галерея 3D · Лабораторная №4</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.min.js","three/addons/renderers/CSS3DRenderer.js":"./vendor/CSS3DRenderer.js"}}
+  </script>
+</head>
+<body>
+  <main>
+    <header><strong><i></i>Орбита</strong><span>ЮФУ &nbsp; / &nbsp; AR 04</span></header>
+    <article>
+      <a class="marker" href="img/marker.png" target="_blank" rel="noopener">
+        <div class="photo">
+          <img src="img/marker.png" alt="Метка — фотография астронавта Айлин Коллинз" width="512" height="512">
+        </div>
+        <span>Открыть метку в полном размере ↗</span>
+      </a>
+      <section>
+        <small>Лабораторная №4 · Метки</small>
+        <h1>Галерея 3D</h1>
+        <p>Наведите камеру на фотографию, чтобы увидеть Сатурн с кольцами.</p>
+        <ol>
+          <li>Откройте метку на другом экране или распечатайте её без обрезки.</li>
+          <li>Запустите AR на телефоне. Держите фотографию целиком в кадре.</li>
+          <li>Коснитесь планеты, чтобы сменить её цвет.</li>
+        </ol>
+        <button id="start" disabled>Запустить AR</button>
+        <p id="note" role="status">Для распознавания метки нужен доступ к камере.</p>
+      </section>
+    </article>
+  </main>
+  <div id="session" hidden>
+    <div id="camera"></div>
+    <div id="status" role="status"></div>
+    <button id="exit" aria-label="Выйти из AR">×</button>
+  </div>
+  <script type="module" src="image.js"></script>
+</body>
+</html>

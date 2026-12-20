@@ -3,9 +3,9 @@ export function distance(a,b) {
   const h = Math.sin(radians(b.latitude-a.latitude)/2)**2 +
     Math.cos(radians(a.latitude))*Math.cos(radians(b.latitude))*
     Math.sin(radians(b.longitude-a.longitude)/2)**2;
-  return 2 * 6371000 * Math.asin(Math.sqrt(Math.min(1,h)));
+  return 2 * 6371000 * Math.asin(Math.sqrt(Math.min(1,h))); // 6371000 — радиус Земли в метрах.
 }
-
+// 500 м — для списка, 50 м — для размещения планеты.
 export function nearest(points, origin, count=3, visibility=500) {
   return points.map(p => ({...p, meters:distance(origin,p)}))
     .filter(p => p.meters <= visibility)

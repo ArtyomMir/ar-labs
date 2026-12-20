@@ -36,7 +36,7 @@ start.onclick = async () => {
       container:camera, imageTargetSrc:'./img/marker.mind', maxTrack:1,
       uiLoading:'no', uiScanning:'no', uiError:'no'
     });
-    const target = ar.addAnchor(0);
+    const target = ar.addAnchor(0); // 0 — первое фото в marker.mind.
     const saturn = planet();
     target.group.add(saturn);
     light(ar.scene);
@@ -52,7 +52,7 @@ start.onclick = async () => {
     resize(false);
     size.onclick = () => resize(saturn.scale.x === normal);
     document.querySelector('#color').onclick = saturn.userData.recolor;
-
+    // В центре экрана (0, 0), по краям координаты доходят до ±1.
     const point = new Vector3();
     function updateGuide() {
       // После потери трекинга сохраняем последнюю известную проекцию якоря.
@@ -63,7 +63,7 @@ start.onclick = async () => {
         controls.hidden = !found;
       }
       if (found) return;
-
+      // В atan2 сначала x, потому что стрелка смотрит вверх.
       // Если фотографию закрыли в центре кадра, направление неизвестно.
       const centered = Math.hypot(point.x,point.y) < 0.32;
       if (arrow.hidden !== centered) arrow.hidden = centered;

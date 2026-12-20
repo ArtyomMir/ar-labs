@@ -97,14 +97,14 @@ export async function startAR() {
     }
   };
   refresh();
-
+  // Геометка разрешает поставить планету, а место на столе берём из hit.
   async function attach(hit, target) {
     pending = true;
     failed = false;
     try {
       const anchor = await hit.createAnchor();
       if (ended) return;
-      if (target !== zone) {
+      if (target !== zone) { // Пока ждали якорь, могли выйти из зоны.
         anchor.delete();
         return;
       }

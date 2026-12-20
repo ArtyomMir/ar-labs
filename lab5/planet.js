@@ -13,7 +13,7 @@ export function planet(blue=false) {
   const sphere = new T.SphereGeometry(0.5, 64, 64);
   const colors = [];
   for (let i = 0; i < sphere.attributes.position.count; i++) {
-    const y = sphere.attributes.position.getY(i);
+    const y = sphere.attributes.position.getY(i); // Полосы на Сатурне зависят от высоты вершины.
     const shade = 0.81 + 0.11 * Math.sin(36*y) + 0.08 * Math.cos(93*y);
     colors.push(shade, shade, shade);
   }

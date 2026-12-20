@@ -26,7 +26,7 @@ export function planet() {
     group.add(ring);
   }
   let blue = false;
-  group.userData.recolor = () => {
+  group.userData.recolor = () => { // Меняем цвет только у шара, кольца остаются как были.
     blue = !blue;
     material.color.set(blue ? 0x60caff : 0xff9950);
   };

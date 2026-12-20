@@ -21,7 +21,7 @@ locate.onclick = async () => {
     locate.disabled = false;
   }
 };
-
+// Список обновляем при каждом замере, а AR оповещаем только при смене зоны.
 manager.addEventListener('zone', event => setZone(event.detail));
 manager.addEventListener('nearby', ({detail}) => {
   const {ready, list:points, activeId} = detail;

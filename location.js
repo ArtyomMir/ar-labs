@@ -12,6 +12,15 @@ export function nearest(points, origin, count=3, visibility=500) {
     .sort((a,b) => a.meters-b.meters || b.id-a.id).slice(0,count);
 }
 
+const storageKey = 'orbit-lab5-points';
+
+function loadPoints() {
+  const saved = localStorage.getItem(storageKey);
+  const points = JSON.parse(saved ?? '[]');
+  if (!Array.isArray(points)) throw new Error('Ошибка чтения меток');
+  return points;
+}
+
 export class LocationManager extends EventTarget {
   points = [];
   active = null;
@@ -23,26 +32,11 @@ export class LocationManager extends EventTarget {
     });
   }
 
-  async start() {
-    this.db = await new Promise((resolve,reject) => {
-      const request = indexedDB.open('orbit-lab5',1);
-      request.onupgradeneeded = () => request.result.createObjectStore('poi',{keyPath:'id',autoIncrement:true});
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
-    });
-    this.points = await this.query(store => store.getAll());
+  start() {
+    this.points = loadPoints();
     this.watch = navigator.geolocation.watchPosition(
       ({coords}) => this.update(coords),
       () => this.update(null), {enableHighAccuracy:true, maximumAge:0, timeout:15000});
-  }
-
-  query(action,mode='readonly') {
-    return new Promise((resolve,reject) => {
-      const tx = this.db.transaction('poi', mode);
-      const request = action(tx.objectStore('poi'));
-      tx.oncomplete = () => resolve(request.result);
-      tx.onabort = () => reject(tx.error);
-    });
   }
 
   update(coords) {
@@ -56,17 +50,20 @@ export class LocationManager extends EventTarget {
     }
   }
 
-  async mark() {
+  mark() {
     if (!this.position) return;
     const {latitude,longitude} = this.position;
-    const point = {latitude,longitude,radius:50,content:this.points.length%2 ? 'blue' : 'gold'};
-    point.id = await this.query(store => store.add(point),'readwrite');
-    this.points.push(point);
+    // Пока страница была открыта, метки могли добавить в другой вкладке.
+    const points = loadPoints();
+    const id = points.length + 1;
+    const content = id % 2 ? 'gold' : 'blue';
+    points.push({id,latitude,longitude,radius:50,content});
+    localStorage.setItem(storageKey, JSON.stringify(points));
+    this.points = points;
     this.update(this.position);
   }
 
   stop() {
     navigator.geolocation.clearWatch(this.watch);
-    this.db?.close();
   }
 }

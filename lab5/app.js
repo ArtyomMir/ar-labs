@@ -11,11 +11,11 @@ const start = document.querySelector('#start');
 const note = document.querySelector('#note');
 const warning = document.querySelector('#error');
 
-locate.onclick = async () => {
+locate.onclick = () => {
   locate.disabled = true;
   note.textContent = 'Определяю местоположение…';
   try {
-    await manager.start();
+    manager.start();
   } catch {
     note.textContent = 'Проверьте доступ к геолокации и хранилищу браузера.';
     locate.disabled = false;
@@ -50,15 +50,12 @@ manager.addEventListener('nearby', ({detail}) => {
     : 'Поставьте метку здесь или подойдите к существующей на 50 м.';
 });
 
-mark.onclick = async () => {
+mark.onclick = () => {
   warning.textContent = '';
-  mark.disabled = true;
   try {
-    await manager.mark();
+    manager.mark();
   } catch {
     warning.textContent = 'Не удалось сохранить метку в браузере.';
-  } finally {
-    mark.disabled = false;
   }
 };
 

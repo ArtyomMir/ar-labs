@@ -151,14 +151,12 @@ export async function run(lab, el) {
         : list.map(p=>'№'+p.id+' · '+Math.round(p.meters)+' м').join('   /   ') || 'Нет меток в радиусе 500 м';
       if (!zone) message('Подойдите к метке или поставьте новую');
     });
-    mark.onclick = async () => {
-      mark.disabled = true;
-      try { await locations.mark(); }
+    mark.onclick = () => {
+      try { locations.mark(); }
       catch { near.textContent = 'Не удалось сохранить метку'; }
-      finally { mark.disabled = !locations.position; }
     };
-    try { await locations.start(); }
-    catch { near.textContent = 'Не удалось открыть локальную базу или геолокацию.'; }
+    try { locations.start(); }
+    catch { near.textContent = 'Проверьте доступ к хранилищу браузера и геолокации.'; }
   } catch (error) {
     await session.end();
     throw error;
